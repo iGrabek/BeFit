@@ -1,0 +1,55 @@
+﻿@model IEnumerable<BeFit.Models.Cwiczenie>
+
+@{
+    ViewData["Title"] = "Lista Ćwiczeń";
+}
+
+<h1>Lista Ćwiczeń</h1>
+
+<p>
+    <a asp-action="Create" class="btn btn-primary">Dodaj Nowe Ćwiczenie</a>
+</p>
+
+<table class="table">
+    <thead>
+        <tr>
+            <th>
+                @Html.DisplayNameFor(model => model.IloscPowtorzen)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Waga)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.TypCwiczenia)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.SesjaTreningowa)
+            </th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>
+                    @Html.DisplayFor(modelItem => item.IloscPowtorzen)
+                </td>
+                <td>
+                    @Html.DisplayFor(modelItem => item.Waga)
+                </td>
+                <td>
+                    @Html.DisplayFor(modelItem => item.TypCwiczenia.Nazwa)
+                </td>
+                <td>
+                    @Html.DisplayFor(modelItem => item.SesjaTreningowa.Data)
+                </td>
+                <td>
+                    <a asp-action="Edit" asp-route-id="@item.Id">Edytuj</a> |
+                    <a asp-action="Details" asp-route-id="@item.Id">Szczegóły</a> |
+                    <a asp-action="Delete" asp-route-id="@item.Id">Usuń</a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

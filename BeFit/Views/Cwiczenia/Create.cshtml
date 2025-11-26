@@ -1,0 +1,56 @@
+﻿@model BeFit.Models.Cwiczenie
+
+@{
+    ViewData["Title"] = "Dodaj Ćwiczenie";
+}
+
+<h1>Dodaj ćwiczenie do sesji</h1>
+<hr />
+<div class="row">
+    <div class="col-md-4">
+        <form asp-action="Create">
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+            <div class="form-group mb-3">
+                <label asp-for="TypCwiczeniaId" class="control-label"></label>
+                <select asp-for="TypCwiczeniaId" class="form-control" asp-items="ViewBag.TypCwiczeniaId"></select>
+            </div>
+            <div class="form-group mb-3">
+                <label asp-for="SesjaTreningowaId" class="control-label"></label>
+                <select asp-for="SesjaTreningowaId" class="form-control" asp-items="ViewBag.SesjaTreningowaId"></select>
+            </div>
+
+            <div class="form-group mb-3">
+                <label asp-for="LiczbaSerii" class="control-label"></label>
+                <input asp-for="LiczbaSerii" class="form-control" value="1" />
+                <span asp-validation-for="LiczbaSerii" class="text-danger"></span>
+            </div>
+
+            <div class="form-group mb-3">
+                <label asp-for="IloscPowtorzen" class="control-label"></label>
+                <input asp-for="IloscPowtorzen" class="form-control" />
+                <span asp-validation-for="IloscPowtorzen" class="text-danger"></span>
+            </div>
+
+            <div class="form-group mb-3">
+                <label asp-for="Waga" class="control-label"></label>
+                <input asp-for="Waga" class="form-control" />
+                <span asp-validation-for="Waga" class="text-danger"></span>
+            </div>
+
+            <div class="form-group">
+                <input type="submit" value="Dodaj" class="btn btn-primary" />
+            </div>
+        </form>
+    </div>
+</div>
+
+<div>
+    <a asp-action="Index">Wróć do listy</a>
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}

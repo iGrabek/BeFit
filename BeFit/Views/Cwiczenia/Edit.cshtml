@@ -1,0 +1,49 @@
+﻿@model BeFit.Models.Cwiczenie
+
+@{
+    ViewData["Title"] = "Edit";
+}
+
+<h1>Edit</h1>
+
+<h4>Cwiczenie</h4>
+<hr />
+<div class="row">
+    <div class="col-md-4">
+        <form asp-action="Edit">
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+            <input type="hidden" asp-for="Id" />
+            <div class="form-group">
+                <label asp-for="IloscPowtorzen" class="control-label"></label>
+                <input asp-for="IloscPowtorzen" class="form-control" />
+                <span asp-validation-for="IloscPowtorzen" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="Waga" class="control-label"></label>
+                <input asp-for="Waga" class="form-control" />
+                <span asp-validation-for="Waga" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="SesjaTreningowaId" class="control-label"></label>
+                <select asp-for="SesjaTreningowaId" class="form-control" asp-items="ViewBag.SesjaTreningowaId"></select>
+                <span asp-validation-for="SesjaTreningowaId" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="TypCwiczeniaId" class="control-label"></label>
+                <select asp-for="TypCwiczeniaId" class="form-control" asp-items="ViewBag.TypCwiczeniaId"></select>
+                <span asp-validation-for="TypCwiczeniaId" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <input type="submit" value="Save" class="btn btn-primary" />
+            </div>
+        </form>
+    </div>
+</div>
+
+<div>
+    <a asp-action="Index">Back to List</a>
+</div>
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+}

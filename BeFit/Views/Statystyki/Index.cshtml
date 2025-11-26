@@ -1,0 +1,40 @@
+﻿@model IEnumerable<BeFit.Models.StatystykaViewModel>
+
+@{
+    ViewData["Title"] = "Moje Statystyki";
+}
+
+<h1>Moje Statystyki (Ostatnie 4 tygodnie)</h1>
+
+<table class="table table-striped">
+    <thead>
+        <tr>
+            <th>
+                @Html.DisplayNameFor(model => model.NazwaCwiczenia)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.IloscWykonan)
+            </th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>
+                    @item.NazwaCwiczenia
+                </td>
+                <td>
+                    <strong>@item.IloscWykonan</strong>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
+
+@if (!Model.Any())
+{
+    <div class="alert alert-info">
+        Nie wykonałeś żadnych ćwiczeń w ciągu ostatnich 4 tygodni.
+    </div>
+}
